@@ -15,10 +15,7 @@ vim.pack.add({
   { src = "https://github.com/christoomey/vim-tmux-navigator" },
   { src = "https://github.com/stevearc/conform.nvim" },
   { src = "https://github.com/mfussenegger/nvim-lint" },
-  -- { src = "https://github.com/zbirenbaum/copilot.lua" },
-  { src = "https://github.com/fang2hou/blink-copilot" },
   { src = "https://github.com/saghen/blink.cmp", version = vim.version.range("^1") },
-  { src = "https://github.com/folke/sidekick.nvim" },
   { src = "https://github.com/chomosuke/typst-preview.nvim" },
 }, { load = true })
 
@@ -37,7 +34,7 @@ require("gruvbox").setup({
 })
 vim.cmd([[colorscheme gruvbox]])
 
-require("nvim-treesitter").setup()
+-- require("nvim-treesitter").setup()
 require("ts-comments").setup()
 require("nvim-lastplace").setup({
   lastplace_ignore_buftype = { "quickfix", "nofile", "help" },
@@ -209,25 +206,6 @@ require("blink.cmp").setup({
     --     async = true,
     --   },
     -- },
-  },
-})
-
-require("sidekick").setup({
-  opts = {
-    cli = {
-      mux = {
-        backend = "tmux",
-        enabled = true,
-      },
-    },
-    tools = {
-      gemini = {
-        cmd = { "gemini" },
-        env = {
-          GOOGLE_CLOUD_PROJECT = "robin-tooling",
-        },
-      },
-    },
   },
 })
 

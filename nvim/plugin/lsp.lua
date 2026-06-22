@@ -21,7 +21,7 @@ vim.lsp.inline_completion.enable(true)
 vim.lsp.enable({
   "gopls",
   "lua_ls",
-  "golangci-lint-langserver",
+  "golangci_lint_ls",
   "arduino_language_server",
   -- "copilot",
   "yamlls",

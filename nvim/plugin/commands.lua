@@ -1,7 +1,16 @@
+-- disable semanticTokensProvider until https://github.com/neovim/neovim/issues/36257 is fixed
+vim.api.nvim_create_autocmd("LspAttach", {
+  callback = function(args)
+    local client = vim.lsp.get_client_by_id(args.data.client_id)
+    if client and client.server_capabilities then
+      client.server_capabilities.semanticTokensProvider = nil
+    end
+  end,
+})
+
 vim.api.nvim_create_autocmd({ "FileType" }, {
   pattern = {
     "gitcommit",
-    "norg",
   },
   callback = function()
     vim.wo.spell = true
@@ -135,7 +144,7 @@ vim.filetype.add({
 
 -- use the yaml parser for the custom filetypes
 -- vim.treesitter.language.register("yaml", "gha")
-vim.treesitter.language.register("yaml", "dependabot")
+-- vim.treesitter.language.register("yaml", "dependabot")
 
 vim.cmd([[
 
