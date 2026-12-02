@@ -6,25 +6,38 @@ is_app_installed() {
   type "$1" &>/dev/null
 }
 
+# copy-pipe may not inherit pane SSH_* from the tmux server environment
+is_ssh() {
+  [ -n "${SSH_CONNECTION-}${SSH_CLIENT-}${SSH_TTY-}" ] && return 0
+  tmux show-environment SSH_CONNECTION >/dev/null 2>&1 && return 0
+  tmux show-environment -g SSH_CONNECTION >/dev/null 2>&1 && return 0
+  return 1
+}
+
 # get data either form stdin or from file
 buf=$(cat "$@")
 
-copy_backend_remote_tunnel_port=$(tmux show-option -gvq "@copy_backend_remote_tunnel_port")
-copy_use_osc52_fallback=$(tmux show-option -gvq "@copy_use_osc52_fallback")
+copy_backend_remote_tunnel_port=$(tmux show-option -gvq "@copy_backend_remote_tunnel_port" || true)
+copy_use_osc52_fallback=$(tmux show-option -gvq "@copy_use_osc52_fallback" || true)
 
-# Resolve copy backend: pbcopy (OSX), reattach-to-user-namespace (OSX), xclip/xsel (Linux)
+# Native clipboards are only correct on the local machine. Over SSH they target
+# the remote clipboard (or a forwarded X11 display) and skip OSC 52.
 copy_backend=""
-if is_app_installed pbcopy; then
-  copy_backend="pbcopy"
-elif is_app_installed reattach-to-user-namespace; then
-  copy_backend="reattach-to-user-namespace pbcopy"
-elif [ -n "${WAYLAND_DISPLAY-}" ] && is_app_installed wl-copy; then
-  copy_backend="wl-copy -n"
-elif [ -n "${DISPLAY-}" ] && is_app_installed xsel; then
-  copy_backend="xsel -i --clipboard"
-elif [ -n "${DISPLAY-}" ] && is_app_installed xclip; then
-  copy_backend="xclip -i -f -selection primary | xclip -i -selection clipboard"
-elif [ -n "${copy_backend_remote_tunnel_port-}" ] \
+if ! is_ssh; then
+  if is_app_installed pbcopy; then
+    copy_backend="pbcopy"
+  elif is_app_installed reattach-to-user-namespace; then
+    copy_backend="reattach-to-user-namespace pbcopy"
+  elif [ -n "${WAYLAND_DISPLAY-}" ] && is_app_installed wl-copy; then
+    copy_backend="wl-copy -n"
+  elif [ -n "${DISPLAY-}" ] && is_app_installed xsel; then
+    copy_backend="xsel -i --clipboard"
+  elif [ -n "${DISPLAY-}" ] && is_app_installed xclip; then
+    copy_backend="xclip -i -f -selection primary | xclip -i -selection clipboard"
+  fi
+fi
+
+if [ -z "$copy_backend" ] && [ -n "${copy_backend_remote_tunnel_port-}" ] \
     && (netstat -f inet -nl 2>/dev/null || netstat -4 -nl 2>/dev/null) \
       | grep -q "[.:]$copy_backend_remote_tunnel_port"; then
   copy_backend="nc localhost $copy_backend_remote_tunnel_port"
@@ -33,14 +46,14 @@ fi
 # if copy backend is resolved, copy and exit
 if [ -n "$copy_backend" ]; then
   printf "%s" "$buf" | eval "$copy_backend"
-  exit;
+  exit
 fi
 
 
 # If no copy backends were eligible, decide to fallback to OSC 52 escape sequences
 # Note, most terminals do not handle OSC
 if [ "$copy_use_osc52_fallback" == "off" ]; then
-  exit;
+  exit
 fi
 
 # Copy via OSC 52 ANSI escape sequence to controlling terminal
@@ -50,7 +63,7 @@ buflen=$( printf %s "$buf" | wc -c )
 # The maximum length of an OSC 52 escape sequence is 100_000 bytes, of which
 # 7 bytes are occupied by a "\033]52;c;" header, 1 byte by a "\a" footer, and
 # 99_992 bytes by the base64-encoded result of 74_994 bytes of copyable text
-maxlen=74994 
+maxlen=74994
 
 # warn if exceeds maxlen
 if [ "$buflen" -gt "$maxlen" ]; then
@@ -66,5 +79,8 @@ esc="\033Ptmux;\033$esc\033\\"
 # to terminal on local machine, so data lands in clipboard on our local machine
 pane_active_tty=$(tmux list-panes -F "#{pane_active} #{pane_tty}" | awk '$1=="1" { print $2 }')
 target_tty="${SSH_TTY:-$pane_active_tty}"
+if [ -z "$target_tty" ]; then
+  target_tty=$(tmux display-message -p '#{client_tty}')
+fi
 
-printf "$esc" > "$target_tty"
+printf '%b' "$esc" > "$target_tty"

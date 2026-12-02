@@ -3,6 +3,7 @@ font-family = Hack Nerd Font Mono
 font-size = 16
 theme = Gruvbox Dark
 clipboard-read = allow
+clipboard-write = allow
 confirm-close-surface = false
 
 keybind = global:ctrl+grave_accent=toggle_quick_terminal

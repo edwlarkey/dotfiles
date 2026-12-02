@@ -15,6 +15,7 @@ hl.bind(mainMod .. " + SHIFT + SPACE", hl.dsp.window.float({ action = "toggle" }
 hl.bind(mainMod .. " + F", hl.dsp.window.fullscreen())
 hl.bind(mainMod .. " + SPACE", hl.dsp.exec_cmd(menu))
 hl.bind(mainMod .. " + R", hl.dsp.exec_cmd("hyprctl reload"))
+hl.bind(mainMod .. " + SHIFT + E", hl.dsp.exit())
 hl.bind("SUPER + V", hl.dsp.exec_cmd("~/bin/cliphist-wofi-img"))
 
 for i = 1, 10 do
