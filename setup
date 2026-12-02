@@ -244,4 +244,8 @@ link_files
 link_linux_applications
 pull_submodules
 # install_vim_plugins
-setup_os99
+if [[ -n ${SSH_CONNECTION-}${SSH_CLIENT-}${SSH_TTY-} ]]; then
+    info 'Skipping OS 99 (SSH session)'
+else
+    setup_os99
+fi
