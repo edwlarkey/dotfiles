@@ -14,6 +14,16 @@ SAVEHIST="${HISTSIZE}"
 bindkey -v
 export KEYTIMEOUT=1
 
+# Ghostty/tmux send CSI focus in/out (ESC [ I / ESC [ O). After sleep those
+# can leak into ZLE. In vi-mode a stray O is vi-open-line-above — the
+# prompt jumps up a line — and mouse CSI prints as junk.
+_ignore-term-focus() { : }
+zle -N _ignore-term-focus
+bindkey -M viins '\e[I' _ignore-term-focus
+bindkey -M viins '\e[O' _ignore-term-focus
+bindkey -M vicmd '\e[I' _ignore-term-focus
+bindkey -M vicmd '\e[O' _ignore-term-focus
+
 setopt append_history
 setopt extended_history
 setopt inc_append_history

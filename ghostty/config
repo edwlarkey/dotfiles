@@ -5,5 +5,9 @@ theme = Gruvbox Dark
 clipboard-read = allow
 clipboard-write = allow
 confirm-close-surface = false
+# Click-to-move injects synthetic arrows/click events from OSC 133 prompt
+# marks. Those marks are stale or off-by-one under tmux (status bar, sleep
+# resize), so a click after wake dumps escape codes into the pane.
+cursor-click-to-move = false
 
 keybind = global:ctrl+grave_accent=toggle_quick_terminal
