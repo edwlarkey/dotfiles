@@ -28,9 +28,10 @@ DockModule {
     tip: {
         if (!audio)
             return "Volume";
+        const name = sinkName ? " · " + sinkName : "";
         if (muted || volume <= 0)
-            return "Muted";
-        return "Volume " + volumePct + "%";
+            return "Muted" + name;
+        return "Volume " + volumePct + "%" + name;
     }
 
     PwObjectTracker {
