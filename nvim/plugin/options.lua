@@ -79,6 +79,8 @@ else
   vim.opt.background = "dark"
 end
 
+vim.opt.grepprg = "rg --vimgrep --no-hidden --no-heading"
+
 vim.g.clipboard = {
   name = "tmuxclipboard",
   copy = {
