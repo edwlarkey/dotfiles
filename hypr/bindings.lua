@@ -4,10 +4,12 @@ local fileManager = "thunar"
 local cliFileManager = "yazi"
 local top = "btop"
 local menu = "qs ipc call appLauncher toggleAppLauncher"
+local screenshot = "hyprshot --mode region --output-folder ~/Pictures/screenshots"
 
 hl.bind(mainMod .. " + Return", hl.dsp.exec_cmd(terminal))
 hl.bind(mainMod .. " + SHIFT + Q", hl.dsp.window.close())
-hl.bind(mainMod .. " + SHIFT + S", hl.dsp.exec_cmd("hyprshot --mode region --output-folder ~/Pictures/screenshots"))
+hl.bind(mainMod .. " + SHIFT + S", hl.dsp.exec_cmd(screenshot))
+hl.bind("Print", hl.dsp.exec_cmd(screenshot))
 hl.bind(mainMod .. " + T", hl.dsp.exec_cmd(fileManager))
 hl.bind(mainMod .. " + E", hl.dsp.exec_cmd(terminal .. " -e " .. cliFileManager))
 hl.bind(mainMod .. " + SHIFT + Tab", hl.dsp.exec_cmd(terminal .. " -e " .. top))

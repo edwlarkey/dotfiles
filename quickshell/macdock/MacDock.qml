@@ -209,6 +209,10 @@ Scope {
                             dock: root
                         }
 
+                        ScreenshotModule {
+                            dock: root
+                        }
+
                         DockModule {
                             id: sessionSlot
                             dock: root

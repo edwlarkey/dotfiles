@@ -13,5 +13,6 @@ NetworkModule 1.0 NetworkModule.qml
 DndModule 1.0 DndModule.qml
 NightLightModule 1.0 NightLightModule.qml
 StayAwakeModule 1.0 StayAwakeModule.qml
+ScreenshotModule 1.0 ScreenshotModule.qml
 VolumePopup 1.0 VolumePopup.qml
 BatteryPopup 1.0 BatteryPopup.qml
