@@ -78,6 +78,11 @@ Singleton {
         property int fontSize: 14
     }
 
+    property QtObject network: QtObject {
+        property int width: 360
+        property int height: 440
+    }
+
     property QtObject calendar: QtObject {
         property int width: 300
         property int height: 372

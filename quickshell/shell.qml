@@ -20,6 +20,7 @@ import "dashboard" as Dash
 import "scrapbook" as Scrap
 import "monitors" as MonitorUi
 import "calendar" as CalUi
+import "network" as NetUi
 
 Scope {
     id: root
@@ -58,6 +59,8 @@ Scope {
     MonitorUi.MonitorsWindow {}
 
     CalUi.CalendarWindow {}
+
+    NetUi.InternetWindow {}
 
     FloatingWindow {
         id: settingsWindow

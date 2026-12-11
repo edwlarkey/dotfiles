@@ -7,11 +7,15 @@ Built for Hyprland on Wayland. Version `0.1` — early, usable, and still growin
 ## What you get
 
 - **Menu bar** — Apple menu / app launcher, workspaces, tray, VPN, notifications, battery, clock, and the app switcher
-- **Control Strip** — auto-hiding dock with launchers, monitors, volume, battery, session, clock, dashboard, Scrapbook, and settings
+- **Control Strip** — auto-hiding dock with launchers, network, monitors, volume, battery, DND, night light, stay awake, session, clock, dashboard, Scrapbook, and settings
 - **Notifications** — classic alert toasts plus a Notification Manager window
 - **OSD** — volume, mic, and brightness HUDs (brightness no-ops cleanly on desktops with no backlight)
 - **Monitors** — Control Panel window for brightness, scale, and arrange (left / right / above / below); session-only until you persist `~/.local.monitors.lua`
 - **Date & Time** — calendar and live clock from the menu bar or Control Strip clock
+- **Internet** — iwd / systemd-networkd Wi-Fi list, join, and ethernet status
+- **Do Not Disturb** — Control Strip toggle; critical toasts still appear
+- **Night Light** — Control Strip toggle for `hyprsunset` (wheel changes temperature)
+- **Stay awake** — Control Strip idle inhibitor; blocks hypridle lock, screen off, and suspend
 - **Dashboard** — now playing, weather, CPU / RAM / disk, Mullvad or WireGuard status
 - **Scrapbook** — clipboard history via `cliphist` (text by default; check **Pictures** for image paths)
 - **Session lock** — Platinum login dialog over PAM (`hyprlock` config)
@@ -25,6 +29,8 @@ Built for Hyprland on Wayland. Version `0.1` — early, usable, and still growin
 | Pipewire | volume OSD |
 | `cliphist`, `wl-copy`, `wl-paste` | Scrapbook |
 | `brightnessctl` | brightness OSD and Monitors slider on laptops (optional) |
+| `iwctl` | Internet panel (iwd + systemd-networkd) |
+| `hyprsunset` | night light Control Strip module |
 | `mullvad` or `wg` | VPN widget (optional) |
 | `curl` | weather in the dashboard |
 | Icon theme **nineicons-redux-v0.6** | set in `shell.qml`; change the pragmas if you use another |
@@ -71,6 +77,10 @@ qs ipc call notifications toggle
 qs ipc call scrapbook toggle
 qs ipc call monitors toggle
 qs ipc call calendar toggle
+qs ipc call network toggle
+qs ipc call notifications toggleDnd
+qs ipc call nightLight toggle
+qs ipc call stayAwake toggle
 qs ipc call lock lock
 ```
 
@@ -104,11 +114,12 @@ dashboard/                dashboard window
 scrapbook/                clipboard Scrapbook
 monitors/                 Monitors control panel
 calendar/                 Date & Time control panel
+network/                  Internet control panel
 lock/                     session lock
 fonts/, assets/           Chicago, Charcoal, Apple mark
 ```
 
-Singletons at the root (`Osd.qml`, `Dashboard.qml`, `Notifications.qml`, `Scrapbook.qml`, `Monitors.qml`, `Calendar.qml`, `Time.qml`) hold state; the folders hold windows and widgets.
+Singletons at the root (`Osd.qml`, `Dashboard.qml`, `Notifications.qml`, `Scrapbook.qml`, `Monitors.qml`, `Calendar.qml`, `Network.qml`, `NightLight.qml`, `StayAwake.qml`, `Time.qml`) hold state; the folders hold windows and widgets.
 
 ## Notes
 

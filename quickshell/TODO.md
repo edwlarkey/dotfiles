@@ -8,15 +8,15 @@ Mac OS 9 / Platinum-styled additions inspired by Omarchy, Caelestia, and end-4.
 - [x] Notification center as a Platinum window (Notification Manager)
 - [x] OSD for volume/brightness/mic as a small HUD (volume exists; brightness is the gap)
 - [x] Calendar popup on the clock (Date & Time control panel)
-- [ ] Network panel (Chooser / Internet)
+- [x] Network panel (Chooser / Internet)
 - [x] Display/brightness panel (Monitors)
 - [ ] Audio mixer with per-app sliders (Sound control panel)
 - [x] Clipboard history as Scrapbook
 - [ ] Color picker as the classic Mac wheel/crayons picker
 - [ ] Screenshot overlay with marching-ants selection
 - [ ] Screensaver (After Dark / Energy Saver)
-- [ ] Idle inhibitor / stay-awake as an Energy Saver toggle
-- [ ] Do not disturb / night light as Control Strip modules
+- [x] Idle inhibitor / stay-awake as an Energy Saver toggle
+- [x] Do not disturb / night light as Control Strip modules
 - [ ] Keyboard layout indicator (International)
 - [ ] Proper Appearance/Settings window (replace the settings stub)
 
@@ -51,7 +51,7 @@ These give the Omarchy "complete shell" feel without fighting the theme:
 - [x] Notifications
 - [x] Brightness OSD
 - [x] Calendar
-- [ ] Network
+- [x] Network
 - [ ] Media
 - [x] Clipboard/Scrapbook
 

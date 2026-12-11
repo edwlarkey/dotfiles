@@ -91,6 +91,11 @@ Scope {
 
         color: "transparent"
 
+        IdleInhibitor {
+            enabled: StayAwake.enabled
+            window: dock
+        }
+
         Item {
             id: tipHost
             anchors.fill: parent
@@ -168,6 +173,10 @@ Scope {
                             }
                         }
 
+                        NetworkModule {
+                            dock: root
+                        }
+
                         MonitorsModule {
                             dock: root
                         }
@@ -186,6 +195,18 @@ Scope {
                             menu: true
                             active: root.openPopup === "battery"
                             onClicked: root.togglePopup("battery")
+                        }
+
+                        DndModule {
+                            dock: root
+                        }
+
+                        NightLightModule {
+                            dock: root
+                        }
+
+                        StayAwakeModule {
+                            dock: root
                         }
 
                         DockModule {

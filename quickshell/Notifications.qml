@@ -11,6 +11,7 @@ Singleton {
     id: root
 
     property bool managerOpen: false
+    property bool dnd: false
     property var popupNotifs: []
 
     readonly property var tracked: server.trackedNotifications
@@ -76,6 +77,8 @@ Singleton {
     function addToast(n) {
         if (!n)
             return;
+        if (root.dnd && n.urgency !== NotificationUrgency.Critical)
+            return;
         let next = root.popupNotifs.filter(x => x && x.id !== n.id);
         next.unshift(n);
         if (next.length > Config.notifications.maxToasts)
@@ -122,6 +125,9 @@ Singleton {
         }
         function dismissAll(): void {
             root.dismissAll();
+        }
+        function toggleDnd(): void {
+            root.dnd = !root.dnd;
         }
     }
 }

@@ -1,0 +1,2 @@
+module NetworkUi
+InternetWindow 1.0 InternetWindow.qml
