@@ -7,9 +7,11 @@ Built for Hyprland on Wayland. Version `0.1` — early, usable, and still growin
 ## What you get
 
 - **Menu bar** — Apple menu / app launcher, workspaces, tray, VPN, notifications, battery, clock, and the app switcher
-- **Control Strip** — auto-hiding dock with launchers, volume, battery, session, clock, dashboard, Scrapbook, and settings
+- **Control Strip** — auto-hiding dock with launchers, monitors, volume, battery, session, clock, dashboard, Scrapbook, and settings
 - **Notifications** — classic alert toasts plus a Notification Manager window
 - **OSD** — volume, mic, and brightness HUDs (brightness no-ops cleanly on desktops with no backlight)
+- **Monitors** — Control Panel window for brightness, scale, and arrange (left / right / above / below); session-only until you persist `~/.local.monitors.lua`
+- **Date & Time** — calendar and live clock from the menu bar or Control Strip clock
 - **Dashboard** — now playing, weather, CPU / RAM / disk, Mullvad or WireGuard status
 - **Scrapbook** — clipboard history via `cliphist` (text by default; check **Pictures** for image paths)
 - **Session lock** — Platinum login dialog over PAM (`hyprlock` config)
@@ -22,7 +24,7 @@ Built for Hyprland on Wayland. Version `0.1` — early, usable, and still growin
 | Hyprland | workspaces, focus grab, lock, app switcher |
 | Pipewire | volume OSD |
 | `cliphist`, `wl-copy`, `wl-paste` | Scrapbook |
-| `brightnessctl` | brightness OSD on laptops (optional) |
+| `brightnessctl` | brightness OSD and Monitors slider on laptops (optional) |
 | `mullvad` or `wg` | VPN widget (optional) |
 | `curl` | weather in the dashboard |
 | Icon theme **nineicons-redux-v0.6** | set in `shell.qml`; change the pragmas if you use another |
@@ -67,6 +69,8 @@ qs ipc call osd brightnessDown
 qs ipc call dashboard toggle
 qs ipc call notifications toggle
 qs ipc call scrapbook toggle
+qs ipc call monitors toggle
+qs ipc call calendar toggle
 qs ipc call lock lock
 ```
 
@@ -77,7 +81,7 @@ Everything user-facing is in [`Config.qml`](Config.qml):
 - **colors** — Platinum palette (`base`, `highlight`, `shadow`, `dark`, `outline`, …)
 - **bar** — height, fonts, tray, Apple menu favorites
 - **macDock** — Control Strip apps/folders, icon size, auto-hide
-- **notifications**, **osd**, **dashboard**, **scrapbook** — sizes and timeouts
+- **notifications**, **osd**, **dashboard**, **scrapbook**, **monitors**, **calendar** — sizes and timeouts
 
 Dock entries look like:
 
@@ -98,11 +102,13 @@ notifs/                   toasts + notification manager
 osd/                      volume / mic / brightness HUD
 dashboard/                dashboard window
 scrapbook/                clipboard Scrapbook
+monitors/                 Monitors control panel
+calendar/                 Date & Time control panel
 lock/                     session lock
 fonts/, assets/           Chicago, Charcoal, Apple mark
 ```
 
-Singletons at the root (`Osd.qml`, `Dashboard.qml`, `Notifications.qml`, `Scrapbook.qml`, `Time.qml`) hold state; the folders hold windows and widgets.
+Singletons at the root (`Osd.qml`, `Dashboard.qml`, `Notifications.qml`, `Scrapbook.qml`, `Monitors.qml`, `Calendar.qml`, `Time.qml`) hold state; the folders hold windows and widgets.
 
 ## Notes
 

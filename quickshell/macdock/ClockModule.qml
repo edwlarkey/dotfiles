@@ -8,7 +8,10 @@ DockModule {
     id: root
 
     moduleWidth: 186
-    tip: "Clock"
+    tip: "Date & Time"
+    active: Calendar.open
+
+    onClicked: Calendar.toggle()
 
     RowLayout {
         anchors.fill: parent

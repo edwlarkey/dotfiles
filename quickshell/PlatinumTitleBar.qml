@@ -14,45 +14,51 @@ Item {
     Rectangle {
         id: closeBox
         visible: root.showClose
-        width: 13
-        height: 13
+        width: 14
+        height: 14
         anchors.left: parent.left
         anchors.leftMargin: 4
         anchors.verticalCenter: parent.verticalCenter
-        color: Config.colors.base
-        border.width: 1
-        border.color: Config.colors.outline
+        color: Config.colors.outline
 
         Rectangle {
-            anchors.left: parent.left
-            anchors.top: parent.top
-            width: parent.width - 1
-            height: 1
-            color: Config.colors.highlight
-        }
-        Rectangle {
-            anchors.left: parent.left
-            anchors.top: parent.top
-            width: 1
-            height: parent.height - 1
-            color: Config.colors.highlight
-        }
-        Rectangle {
-            anchors.left: parent.left
-            anchors.bottom: parent.bottom
-            width: parent.width
-            height: 1
-            color: Config.colors.shadow
-        }
-        Rectangle {
-            anchors.right: parent.right
-            anchors.top: parent.top
-            width: 1
-            height: parent.height
-            color: Config.colors.shadow
+            id: closeFace
+            anchors.fill: parent
+            anchors.margins: 1
+            color: closeClick.pressed ? Config.colors.shade : Config.colors.frame
+
+            Rectangle {
+                anchors.left: parent.left
+                anchors.right: parent.right
+                anchors.top: parent.top
+                height: 1
+                color: Config.colors.highlight
+            }
+            Rectangle {
+                anchors.left: parent.left
+                anchors.top: parent.top
+                anchors.bottom: parent.bottom
+                width: 1
+                color: Config.colors.highlight
+            }
+            Rectangle {
+                anchors.left: parent.left
+                anchors.right: parent.right
+                anchors.bottom: parent.bottom
+                height: 1
+                color: Config.colors.shade
+            }
+            Rectangle {
+                anchors.right: parent.right
+                anchors.top: parent.top
+                anchors.bottom: parent.bottom
+                width: 1
+                color: Config.colors.shade
+            }
         }
 
         MouseArea {
+            id: closeClick
             anchors.fill: parent
             cursorShape: Qt.PointingHandCursor
             onClicked: root.closeClicked()

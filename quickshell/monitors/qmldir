@@ -1,0 +1,3 @@
+module MonitorsUi
+MonitorsWindow 1.0 MonitorsWindow.qml
+MonitorIdentify 1.0 MonitorIdentify.qml

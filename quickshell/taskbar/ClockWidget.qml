@@ -1,12 +1,11 @@
 import QtQuick
+
 import ".."
 
-Text {
+MenuTitle {
     text: Time.time
-    color: Config.colors.text
-    font.pixelSize: Config.bar.fontSize + 2
-    font.family: fontCharcoal.name
-    horizontalAlignment: Text.AlignRight
-    verticalAlignment: Text.AlignVCenter
-    height: parent ? parent.height : Config.bar.height
+    pad: 8
+    fontSize: Config.bar.fontSize + 2
+    active: Calendar.open
+    onClicked: Calendar.toggle()
 }

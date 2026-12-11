@@ -8,5 +8,6 @@ ScrapbookModule 1.0 ScrapbookModule.qml
 SettingsModule 1.0 SettingsModule.qml
 VolumeModule 1.0 VolumeModule.qml
 BatteryModule 1.0 BatteryModule.qml
+MonitorsModule 1.0 MonitorsModule.qml
 VolumePopup 1.0 VolumePopup.qml
 BatteryPopup 1.0 BatteryPopup.qml

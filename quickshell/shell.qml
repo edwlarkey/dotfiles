@@ -18,6 +18,8 @@ import "notifs" as Notifs
 import "osd" as OsdUi
 import "dashboard" as Dash
 import "scrapbook" as Scrap
+import "monitors" as MonitorUi
+import "calendar" as CalUi
 
 Scope {
     id: root
@@ -52,6 +54,10 @@ Scope {
     Dash.DashboardWindow {}
 
     Scrap.ScrapbookWindow {}
+
+    MonitorUi.MonitorsWindow {}
+
+    CalUi.CalendarWindow {}
 
     FloatingWindow {
         id: settingsWindow

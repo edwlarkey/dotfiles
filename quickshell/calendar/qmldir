@@ -1,0 +1,2 @@
+module CalendarUi
+CalendarWindow 1.0 CalendarWindow.qml

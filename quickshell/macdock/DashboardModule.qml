@@ -15,7 +15,7 @@ DockModule {
         anchors.centerIn: parent
         width: root.iconSize
         height: root.iconSize
-        source: Quickshell.iconPath("computer", true) || ""
+        source: Quickshell.iconPath("utilities-system-monitor", true) || ""
         sourceSize: Qt.size(width, height)
     }
 }

@@ -168,6 +168,10 @@ Scope {
                             }
                         }
 
+                        MonitorsModule {
+                            dock: root
+                        }
+
                         VolumeModule {
                             id: volSlot
                             dock: root
@@ -341,3 +345,4 @@ Scope {
         }
     }
 }
+

@@ -78,6 +78,16 @@ Singleton {
         property int fontSize: 14
     }
 
+    property QtObject calendar: QtObject {
+        property int width: 300
+        property int height: 372
+    }
+
+    property QtObject monitors: QtObject {
+        property int width: 560
+        property int height: 420
+    }
+
     property QtObject scrapbook: QtObject {
         property int width: 600
         property int height: 460

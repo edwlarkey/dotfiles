@@ -133,6 +133,13 @@ Singleton {
         brightnessProc.exec(["brightnessctl", "-m", "set", "10%-"]);
     }
 
+    function setBrightness(value) {
+        if (!hasBrightnessctl)
+            return;
+        const pct = Math.max(1, Math.min(100, Math.round(value)));
+        brightnessProc.exec(["brightnessctl", "-m", "set", pct + "%"]);
+    }
+
     function applyBrightnessText(raw) {
         const line = String(raw || "").trim().split("\n").pop();
         if (!line)
