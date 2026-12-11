@@ -7,11 +7,11 @@ Built for Hyprland on Wayland. Version `0.1` — early, usable, and still growin
 ## What you get
 
 - **Menu bar** — Apple menu / app launcher, workspaces, tray, VPN, notifications, battery, clock, and the app switcher
-- **Control Strip** — auto-hiding dock with launchers, network, monitors, volume, battery, DND, night light, stay awake, session, clock, dashboard, Scrapbook, and settings
+- **Control Strip** — auto-hiding dock with launchers, network, monitors, volume, battery, DND, night light, stay awake, session, dashboard, and Scrapbook
 - **Notifications** — classic alert toasts plus a Notification Manager window
 - **OSD** — volume, mic, and brightness HUDs (brightness no-ops cleanly on desktops with no backlight)
 - **Monitors** — Control Panel window for brightness, scale, and arrange (left / right / above / below); session-only until you persist `~/.local.monitors.lua`
-- **Date & Time** — calendar and live clock from the menu bar or Control Strip clock
+- **Date & Time** — calendar and live clock from the menu bar clock
 - **Internet** — iwd / systemd-networkd Wi-Fi list, join, and ethernet status
 - **Do Not Disturb** — Control Strip toggle; critical toasts still appear
 - **Night Light** — Control Strip toggle for `hyprsunset` (wheel changes temperature)

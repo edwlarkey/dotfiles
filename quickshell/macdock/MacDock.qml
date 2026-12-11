@@ -233,13 +233,6 @@ Scope {
                         ScrapbookModule {
                             dock: root
                         }
-
-                        SettingsModule {
-                            dock: root
-                        }
-                        ClockModule {
-                            dock: root
-                        }
                     }
                 }
 
